@@ -1,6 +1,6 @@
 const PREFIX = 'paintline-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE = PREFIX + 'b2bfc43786ee6564';
-// Harita görselleri zorunlu kurulumda değil: görüldükçe ayrı önbelleğe girer, sürüm değişince silinmez. Filmler (mp4) ağdan akar.
+const CACHE = PREFIX + '78bd8c8d8af368ea';
+// Harita görselleri ve hikâye sesleri zorunlu kurulumda değil: görüldükçe ayrı önbelleğe girer, sürüm değişince silinmez. Filmler (mp4) ağdan akar.
 const MAP_CACHE = 'harita-' + PREFIX;
 const FILES = [
   './index.html', './paintline.html', './world-rewards.js', './world-rewards.css',
@@ -41,7 +41,7 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== ROOT.origin) return;
-  if (url.pathname.startsWith(ROOT.pathname + 'harita/') && url.pathname.endsWith('.webp')) {
+  if (url.pathname.startsWith(ROOT.pathname + 'harita/') && /\.(webp|mp3)$/.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(MAP_CACHE), key = url.origin + url.pathname, hit = await cache.match(key);
       const fresh = fetch(event.request).then(async r => { if (r.ok && r.status === 200) await cache.put(key, r.clone()); return r; });
