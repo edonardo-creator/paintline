@@ -210,3 +210,6 @@
 .rw-earn li { overflow-wrap:anywhere; }
 .rw-card .rw-what, .rw-card .rw-when { font-size:.7rem; line-height:1.4; color:var(--muted); margin:6px 0 0; }
 .rw-card .rw-when b { color:var(--ink); font-weight:700; }
+/* Claude 2026-12-13: 3B güç görselleri (kart ve oyun içi güç düğmesi) */
+.rw-pimg { width:88px; height:88px; margin:-4px auto 0; display:block; }
+.rw-uimg { width:26px; height:26px; margin:-4px 4px -4px -4px; vertical-align:middle; }
