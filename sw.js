@@ -1,5 +1,5 @@
 const PREFIX = 'paintline-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE = PREFIX + '78bd8c8d8af368ea';
+const CACHE = PREFIX + '68763c9fcefe357b';
 // Harita görselleri ve hikâye sesleri zorunlu kurulumda değil: görüldükçe ayrı önbelleğe girer, sürüm değişince silinmez. Filmler (mp4) ağdan akar.
 const MAP_CACHE = 'harita-' + PREFIX;
 const FILES = [

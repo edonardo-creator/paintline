@@ -33,7 +33,7 @@
         <div><b>Güç</b><p>Takıldığın bölümü geçmene yardım eder. Tek kullanımlıktır ve yalnız kendi dünyasında çalışır. Zorlandığın dünyanın gücünü al.</p></div>
         <div><b>Renk seti</b><p>Kalıcıdır, yalnız görünümü değiştirir: o dünyada top, boya ve efektler bu renkte olur. Oyunu kolaylaştırmaz; o dünyadaki ustalığını gösterir.</p></div>
       </div>
-      <p class="rw-note">Gücü oyunda tahtanın altındaki güç düğmesiyle kullanırsın; o deneme en fazla 2 yıldız alır ve jeton vermez. Top, iz ve avatarlar Profil → Top ve iz koleksiyonu'nda.</p>
+      <p class="rw-note">Gücü oyunda tahtanın altındaki güç düğmesiyle kullanırsın; o deneme en fazla 2 yıldız alır ve jeton vermez. Top, iz ve avatarlar ana sayfadaki Mağaza'da.</p>
     </section>
     <ol class="rw-earn" aria-label="Jeton nasıl kazanılır">
       <li><span class="rw-earn-ico rw-stars">★★★</span><b>+1</b><small>Bölümü ilk kez kusursuz bitir</small></li>
@@ -57,7 +57,7 @@
   </section>`;
   document.body.appendChild(shop);
   const bar = document.createElement('div'); bar.className = 'reward-bar';
-  bar.innerHTML = '<button class="btn" id="rewardOpen">◈ <span id="rewardCoins">0</span> · Mağaza</button><button class="btn" id="rewardUse">Güç</button>';
+  bar.innerHTML = '<button class="btn" id="rewardOpen">◈ <span id="rewardCoins">0</span> · Hazineler</button><button class="btn" id="rewardUse">Güç</button>';
   $('board').after(bar);
   const titleButton = document.createElement('button'); titleButton.className = 'btn'; titleButton.textContent = '◈ Dünya hazineleri';
   $('bLevels').after(titleButton);
