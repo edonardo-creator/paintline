@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="paintline-version" content="68763c9fcefe357b">
+<meta name="paintline-version" content="6e9f29852f1a1642">
 
 
 
@@ -6513,11 +6513,14 @@ function heroInit() {
   for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
   heroGL = g;
   const v = heroV = document.createElement('video');
-  v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.preload = 'auto'; v.className = 'hero-v'; v.src = 'harita/ana/gezegen.mp4';
+  v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.preload = 'auto'; v.className = 'hero-v';
   $('hero').prepend(v);
+  // önce mağaza ve profilin küçük resimleri, sonra 3 MB'lık video: video bağlantıyı doldurup resimleri bekletmesin
+  const kucuk = [...AVATARS.map(avPic), ...Object.values(TRAIL_PIC).map(a => `harita/iz/${a}.webp`)].map(u => new Promise(r => { const i = new Image(); i.fetchPriority = 'low'; i.onload = i.onerror = r; i.src = u; }));
+  Promise.race([Promise.all(kucuk), new Promise(r => setTimeout(r, 8000))]).then(() => { v.src = 'harita/ana/gezegen.mp4'; heroPlay.red = 0; heroPlay(); });
   $('heroGl').addEventListener('webglcontextlost', () => { heroGL = null; $('hero').classList.remove('live'); });
 }
-const heroPlay = () => { if (heroV && heroV.paused && !$('title').hidden && !document.hidden && !reduceMotion && !(heroPlay.red > performance.now())) heroV.play().catch(() => { heroPlay.red = performance.now() + 4000; }); };
+const heroPlay = () => { if (heroV && heroV.src && heroV.paused && !$('title').hidden && !document.hidden && !reduceMotion && !(heroPlay.red > performance.now())) heroV.play().catch(() => { heroPlay.red = performance.now() + 4000; }); };
 function heroPaint() {
   const v = heroV, g = heroGL; if (!g || !v || v.readyState < 2 || v.currentTime === heroPaint.t) return;
   heroPaint.t = v.currentTime;
