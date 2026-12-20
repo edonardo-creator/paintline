@@ -1,5 +1,5 @@
 const PREFIX = 'paintline-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE = PREFIX + 'e0751a90e88fcc02';
+const CACHE = PREFIX + '012db074238327c7';
 // Harita görselleri ve hikâye sesleri zorunlu kurulumda değil: görüldükçe ayrı önbelleğe girer, sürüm değişince silinmez. Filmler (mp4) ağdan akar.
 const MAP_CACHE = 'harita-' + PREFIX;
 const FILES = [
@@ -41,7 +41,7 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== ROOT.origin) return;
-  if (url.pathname.startsWith(ROOT.pathname + 'harita/') && /\.(webp|mp3)$/.test(url.pathname)) {
+  if (url.pathname.startsWith(ROOT.pathname + 'harita/') && /\.(webp|mp3|glb|js)$/.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(MAP_CACHE), key = url.origin + url.pathname, hit = await cache.match(key);
       const fresh = fetch(event.request).then(async r => { if (r.ok && r.status === 200) await cache.put(key, r.clone()); return r; });
