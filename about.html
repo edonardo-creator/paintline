@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About Paintline – a calm, ad-light sliding puzzle game | FAQ</title>
+<title>About Paintline – a calm sliding puzzle game | FAQ</title>
 <meta name="description" content="About Paintline, the calm slide-and-paint puzzle game: the story, how it is made, devices and languages, accounts and progress, and answers to frequent questions.">
 <link rel="canonical" href="https://paintline.lol/about.html">
 <link rel="alternate" hreflang="en" href="https://paintline.lol/about.html">
 <link rel="alternate" hreflang="tr" href="https://paintline.lol/hakkinda.html">
 <link rel="alternate" hreflang="x-default" href="https://paintline.lol/about.html">
-<meta property="og:title" content="About Paintline – a calm, ad-light sliding puzzle game | FAQ">
+<meta property="og:title" content="About Paintline – a calm sliding puzzle game | FAQ">
 <meta property="og:description" content="About Paintline, the calm slide-and-paint puzzle game: the story, how it is made, devices and languages, accounts and progress, and answers to frequent questions.">
 <meta property="og:image" content="https://paintline.lol/icons/icon-512.png">
 <meta name="google-adsense-account" content="ca-pub-6247665234607957">
@@ -39,9 +39,29 @@
   li { margin: 5px 0; }
   a { color: var(--accent); }
   .tile { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; margin: 14px 0; }
-  .tile b.ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--soft); font-size: 1.35rem; }
   .tile h3 { margin: 0 0 2px; }
   .tile p { margin: 0; }
+  .tile img { width: 44px; height: 44px; box-sizing: border-box; padding: 5px; border-radius: 12px; background: #DAD4EC; object-fit: contain; }
+  figure { margin: 18px 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-sizing: border-box; }
+  figcaption { margin-top: 6px; font-size: .88rem; color: var(--muted); text-align: center; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 520px; margin: 18px auto; }
+  .shots .shot { margin: 0; }
+  .wide img { height: 320px; object-fit: cover; object-position: 50% 45%; }
+  .who { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start; margin: 18px 0; }
+  .who img { width: 88px; height: 88px; object-fit: contain; border-radius: 16px; background: var(--soft); }
+  .who h3 { margin: 0; }
+  .who p { margin: 4px 0 0; }
+  .who .role { margin: 0; font-size: .88rem; color: var(--muted); }
+  .walk { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 16px; margin: 16px 0; }
+  .walk li { margin: 0; font-size: .9rem; line-height: 1.45; }
+  .walk b { display: block; margin-bottom: 6px; }
+  .walk svg { display: block; height: 150px; max-width: 100%; margin-bottom: 6px; }
+  .walk .e { fill: var(--line); } .walk .p { fill: #F6B79F; } .walk .n { fill: #E4572E; }
+  .walk .b { fill: #fff; stroke: #161A2B; stroke-width: 2; } .walk .m { fill: #161A2B; } .walk .g { fill: none; stroke: #161A2B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .walk .e + .m { fill: var(--ink); } .walk .e + .g { stroke: var(--ink); }
+  h3 time { margin-inline-start: 6px; font-weight: 400; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 420px) { main { padding: 22px 16px; } .walk { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .who { grid-template-columns: 64px 1fr; } .who img { width: 64px; height: 64px; } }
   .cta { display: inline-block; margin: 18px 0 4px; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
   .note { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--soft); }
   footer { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: .88rem; color: var(--muted); }
@@ -49,7 +69,7 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="/"><img src="icons/icon-192.png" alt="" width="32" height="32">Paintline</a><nav><a href="guide.html">How to play</a><a href="tips.html">Tips & strategy</a><a href="about.html" aria-current="page">About & FAQ</a><a href="hakkinda.html" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+<header><a class="brand" href="/"><img src="icons/icon-192.png" alt="" width="32" height="32">Paintline</a><nav><a href="guide.html">How to play</a><a href="tips.html">Tips</a><a href="solutions.html">Solved boards</a><a href="story.html">Story</a><a href="whats-new.html">What’s new</a><a href="about.html" aria-current="page">About & FAQ</a><a href="hakkinda.html" hreflang="tr" lang="tr">Türkçe</a></nav></header>
 <main>
 <article>
 <h1>About Paintline</h1>
@@ -58,7 +78,10 @@
 <p>Paintline started from a simple question: how much thinking can fit into a single swipe? The rule takes five seconds to learn, the ball slides until it stops, but the boards grow into real logic puzzles. Every level is checked by a solver so that its target is the true shortest solution, never a guess.</p>
 
 <h2>A story told in colour</h2>
-<p>A grey fog called Pallor has drained the colours from the Land of Colours. You guide Damla, the smallest drop of paint, from dusty workshops to coral coves, night gardens, glaciers and windy valleys. In each world you meet a new friend, such as Captain Ink, the eight-armed sailor, or Tick the Clockmaker, and each one brings a new puzzle idea with them. Painting a world's tiles is how its colour comes back.</p>
+<p>A grey fog called Pallor has drained the colours from the Land of Colours. You guide Damla, the smallest drop of paint, from dusty workshops to coral coves, night gardens, glaciers and windy valleys. In each world you meet a new friend, such as Captain Ink, the eight-armed sailor, or Tick the Clockmaker, and each one brings a new puzzle idea with them. Painting a world's tiles is how its colour comes back. You can meet the characters on the <a href="story.html">story page</a>.</p>
+
+<h2>How a level is made</h2>
+<p>Boards are first drawn by a program that we wrote for this game. It carves corridors, places special tiles and then solves the result. Most boards are thrown away: they are too easy, or they have a special tile that you could simply ignore. We keep a board only if its new tile really matters for the shortest solution. The boards are then put in order of difficulty, so that a new idea first appears in a small, friendly level.</p>
 
 <h2>Where you can play</h2>
 <ul>
@@ -70,13 +93,17 @@
 
 <h2>Frequently asked questions</h2>
 <h3>Is Paintline free?</h3>
-<p>Yes. All levels and modes can be played for free. Coins are earned by playing: finishing a level for the first time with three stars without hints or powers, daily tasks, chests and the weekly tournament. They buy cosmetic balls, trails and avatars, plus one-use powers.</p>
+<p>Yes. All levels and modes can be played for free. Coins are earned by playing: finishing a level for the first time with three stars without hints or powers, daily tasks, chests and the weekly tournament. They buy cosmetic balls, trails and avatars, plus one-use powers. The apps also offer optional packs for real money. None of them is needed to finish the game.</p>
 <h3>Do I need an account?</h3>
 <p>No. Progress is saved on your device. If you sign in with Google or with email, your progress and settings are kept in your account and follow you to other devices.</p>
 <h3>Does it work offline?</h3>
 <p>Yes. After the first visit the game opens and the story levels play without a connection. Online features such as the weekly tournament, leaderboards and friend challenges need the internet.</p>
 <h3>Are there ads?</h3>
-<p>The browser version may offer an optional video that you can choose to watch for extra undos. Ads never interrupt a level. The iPhone app has no ads.</p>
+<p>Some. You can choose to watch a short video in return for something useful, such as extra undos, another hint, a retry or a coin. It is always your decision. The iPhone app may also show a short ad between two levels from time to time. It never appears in the middle of a level, and any purchase in the shop, including the separate "Remove ads" item, turns it off.</p>
+<h3>I am stuck on a level. What can I do?</h3>
+<p>Use a hint, look at the <a href="tips.html">tips</a>, or leave the level for a day. If you run out of retries, new ones arrive within 24 hours, a friend can send you one, and all the levels you have already finished stay open.</p>
+<h3>Can I play without colours?</h3>
+<p>Yes. Turn on patterned tiles in the settings and painted squares get a stripe. The special tiles all have different shapes, so none of them depends on colour alone.</p>
 <h3>Is it suitable for children?</h3>
 <p>Paintline contains no violence and no chat. Player names on leaderboards can be reported or hidden.</p>
 <h3>What data do you collect?</h3>

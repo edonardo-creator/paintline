@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The story of Paintline – Damla, Pallor and the Land of Colours</title>
+<meta name="description" content="Meet the characters of Paintline: Damla the last drop of paint, the grey fog called Pallor, and the friends who guard each world. No spoilers for the ending.">
+<link rel="canonical" href="https://paintline.lol/story.html">
+<link rel="alternate" hreflang="en" href="https://paintline.lol/story.html">
+<link rel="alternate" hreflang="tr" href="https://paintline.lol/hikaye.html">
+<link rel="alternate" hreflang="x-default" href="https://paintline.lol/story.html">
+<meta property="og:title" content="The story of Paintline – Damla, Pallor and the Land of Colours">
+<meta property="og:description" content="Meet the characters of Paintline: Damla the last drop of paint, the grey fog called Pallor, and the friends who guard each world. No spoilers for the ending.">
+<meta property="og:image" content="https://paintline.lol/icons/icon-512.png">
+<meta name="google-adsense-account" content="ca-pub-6247665234607957">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Paintline","url":"https://paintline.lol/","genre":"Puzzle","gamePlatform":["Web browser","iOS"],"applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  :root { --bg: #F5F6FA; --card: #FFFFFF; --ink: #161A2B; --muted: #5B6178; --line: #E2E5EE; --accent: #E4572E; --soft: #FFF1EC; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0A0C15; --card: #151A2D; --ink: #ECEEF7; --muted: #9AA0BA; --line: #262C45; --accent: #FF8A5B; --soft: #2A1C1A; color-scheme: dark; } }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding-block: max(20px, env(safe-area-inset-top, 0px)) max(32px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header, main, footer { max-width: 720px; margin: 0 auto; box-sizing: border-box; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  header nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  header nav a { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; font-size: .88rem; }
+  header nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
+  main { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; }
+  h1 { margin: 0 0 6px; font-size: 1.8rem; line-height: 1.2; text-wrap: balance; }
+  .lead { margin: 0 0 8px; color: var(--muted); font-size: 1.05rem; }
+  h2 { margin: 30px 0 8px; font-size: 1.25rem; line-height: 1.3; }
+  h3 { margin: 20px 0 4px; font-size: 1.05rem; }
+  p { margin: 8px 0; }
+  ul, ol { padding-inline-start: 22px; margin: 8px 0; }
+  li { margin: 5px 0; }
+  a { color: var(--accent); }
+  .tile { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; margin: 14px 0; }
+  .tile h3 { margin: 0 0 2px; }
+  .tile p { margin: 0; }
+  .tile img { width: 44px; height: 44px; box-sizing: border-box; padding: 5px; border-radius: 12px; background: #DAD4EC; object-fit: contain; }
+  figure { margin: 18px 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-sizing: border-box; }
+  figcaption { margin-top: 6px; font-size: .88rem; color: var(--muted); text-align: center; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 520px; margin: 18px auto; }
+  .shots .shot { margin: 0; }
+  .wide img { height: 320px; object-fit: cover; object-position: 50% 45%; }
+  .who { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start; margin: 18px 0; }
+  .who img { width: 88px; height: 88px; object-fit: contain; border-radius: 16px; background: var(--soft); }
+  .who h3 { margin: 0; }
+  .who p { margin: 4px 0 0; }
+  .who .role { margin: 0; font-size: .88rem; color: var(--muted); }
+  .walk { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 16px; margin: 16px 0; }
+  .walk li { margin: 0; font-size: .9rem; line-height: 1.45; }
+  .walk b { display: block; margin-bottom: 6px; }
+  .walk svg { display: block; height: 150px; max-width: 100%; margin-bottom: 6px; }
+  .walk .e { fill: var(--line); } .walk .p { fill: #F6B79F; } .walk .n { fill: #E4572E; }
+  .walk .b { fill: #fff; stroke: #161A2B; stroke-width: 2; } .walk .m { fill: #161A2B; } .walk .g { fill: none; stroke: #161A2B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .walk .e + .m { fill: var(--ink); } .walk .e + .g { stroke: var(--ink); }
+  h3 time { margin-inline-start: 6px; font-weight: 400; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 420px) { main { padding: 22px 16px; } .walk { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .who { grid-template-columns: 64px 1fr; } .who img { width: 64px; height: 64px; } }
+  .cta { display: inline-block; margin: 18px 0 4px; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+  .note { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--soft); }
+  footer { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: .88rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="icons/icon-192.png" alt="" width="32" height="32">Paintline</a><nav><a href="guide.html">How to play</a><a href="tips.html">Tips</a><a href="solutions.html">Solved boards</a><a href="story.html" aria-current="page">Story</a><a href="whats-new.html">What’s new</a><a href="about.html">About & FAQ</a><a href="hikaye.html" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+<main>
+<article>
+<h1>The story and its characters</h1>
+<p class="lead">Behind the puzzles there is a small tale about colour, about being forgotten, and about a drop of paint that refuses to stay put.</p>
+<figure class="wide"><img src="harita/film/f0-0.webp" alt="Opening scene of the Paintline story: the workshop on the morning the colours vanished" width="576" height="1024" loading="lazy"><figcaption>The first scene: the morning the colours vanished.</figcaption></figure>
+
+<h2>The morning the colours vanished</h2>
+<p>Once upon a time, every colour had a home in the Land of Colours. One morning a grey fog came down. Its name was Pallor, and it carried off the colour of everything it touched. In the workshop where paint is made, the last bucket toppled over, and a single drop escaped. That drop is Damla. The name is simply the Turkish word for "drop".</p>
+<p>Damla has one gift: wherever she rolls, colour returns. This is why you paint every tile of a board. Each level you solve is a piece of ground that has its colour back, and on the map you can watch the paint flow down the road and the buildings of each world fill with colour as you go.</p>
+
+<h2>Damla and Pallor</h2>
+<div class="who"><img src="harita/damla.webp" alt="Damla" loading="lazy" width="88" height="88"><div><h3>Damla</h3><p class="role">The last drop of paint</p><p>Small, coral coloured and curious. She does not fight. She rolls on, listens to the people she meets, and asks the questions that others avoid.</p></div></div>
+<div class="who"><img src="harita/solgun.webp" alt="Pallor" loading="lazy" width="88" height="88"><div><h3>Pallor</h3><p class="role">The grey fog</p><p>At first Pallor seems to be a simple villain. But the further you travel, the more odd details you notice: an empty jar at the back of a shelf, a letter with a single sentence in it. We will not say more here. The story is better when you piece it together yourself.</p></div></div>
+
+<h2>The friends you meet first</h2>
+<p>Every world has its own guardian, its own colours, its own music and its own kind of tile. The guardian explains the new idea in a sentence or two, and then trusts you to work it out.</p>
+<div class="who"><img src="harita/usta-firca.webp" alt="Master Brush" loading="lazy" width="88" height="88"><div><h3>Master Brush</h3><p class="role">Pastel Workshop</p><p>The old teacher of the workshop. "A good painter never wastes paint. Few moves, a clean line" is both his advice and the main rule of the game. His world has no special tiles: only walls, corridors and the art of stopping in the right place.</p></div></div>
+<div class="who"><img src="harita/kaptan-murekkep.webp" alt="Captain Ink" loading="lazy" width="88" height="88"><div><h3>Captain Ink</h3><p class="role">Coral Cove</p><p>An eight-armed sailor who knows every current. In his cove the lighthouse has gone dark. He teaches you about stoppers, which hold the ball, and arrows, which turn it. "Do not fight the current, use it."</p></div></div>
+<div class="who"><img src="harita/lumi.webp" alt="Lumi" loading="lazy" width="88" height="88"><div><h3>Lumi</h3><p class="role">Night Garden</p><p>A small light in a forest where the lanterns are going out one by one. Lumi looks after the portals. They always come in pairs, and trees here remember everything that has ever rolled past them.</p></div></div>
+<div class="who"><img src="harita/pof.webp" alt="Pof" loading="lazy" width="88" height="88"><div><h3>Pof</h3><p class="role">The Glacier</p><p>A quiet penguin in a place where even the wind has fallen silent. On Pof's ice you learn patience: cracked tiles can be crossed only once, and rifts carry you under the ice to the far side.</p></div></div>
+<div class="who"><img src="harita/vida.webp" alt="Bolt" loading="lazy" width="88" height="88"><div><h3>Bolt</h3><p class="role">The Factory</p><p>The mechanic of the Colour Factory. The gears have stopped and the paint vats are empty. Bolt works with switches, barriers, lightning and gears, so this is where boards begin to feel like machines.</p></div></div>
+<p>Beyond the Factory the road goes on, through crystals, clocks and wind, and the map disappears into the fog. Who is waiting there is for you to find out.</p>
+
+<h2>Beyond the fog: the forgotten ones</h2>
+<p>There is a second, quieter story for careful players. Levels on the map belong to groups of five. If you finish all five levels of a group with three stars, a corner of the fog lifts and a small floating island appears: a bonus level, drawn entirely in 3D. On these islands live drawing tools that somebody stopped using one day.</p>
+<ul>
+  <li><strong>Kat</strong> is a paper fox, folded from a picture that was never finished.</li>
+  <li><strong>Silo</strong> is an eraser turtle, who swam away from everyone for fear of rubbing them out.</li>
+  <li><strong>Snap</strong> is half a crayon, and a knight. When the crayon broke, nobody put it back in the box.</li>
+  <li><strong>Dusty</strong> is a chalk owl who draws stars every night, and loses them to the wind every morning.</li>
+</ul>
+<p>Each of them has their own scenes. The first time you finish a bonus level with three stars you also receive one extra retry.</p>
+
+<h2>How the story is told</h2>
+<p>Each world opens and closes with a short film, and there is an illustrated scene half way through. The films are made from the same 3D models you see on the map. The text is shown as subtitles in the language of your game, and it waits until you have had time to read. Tap to move on, or press Skip if you only came for the puzzles. Scenes you have already seen stay on the map, so you can watch them again whenever you like. If you have chosen reduced motion in the settings, you get still pictures instead of films.</p>
+<div class="shots"><figure class="shot"><img src="rehber-img/en-film.webp" alt="A story film with subtitles in Coral Cove" width="480" height="1040" loading="lazy"><figcaption>A story film with subtitles.</figcaption></figure><figure class="shot"><img src="rehber-img/en-harita.webp" alt="The 3D map at the entrance to Coral Cove" width="480" height="1040" loading="lazy"><figcaption>The map, where one world flows into the next.</figcaption></figure></div>
+<a class="cta" href="/">Play Paintline free in your browser</a>
+</article>
+</main>
+<footer><a href="/">Play</a><a href="destek.html?lang=en">Support</a><a href="gizlilik.html?lang=en">Privacy</a><a href="indir.html">Get the app</a></footer>
+</body>
+</html>

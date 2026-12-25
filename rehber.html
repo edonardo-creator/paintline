@@ -39,9 +39,29 @@
   li { margin: 5px 0; }
   a { color: var(--accent); }
   .tile { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; margin: 14px 0; }
-  .tile b.ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--soft); font-size: 1.35rem; }
   .tile h3 { margin: 0 0 2px; }
   .tile p { margin: 0; }
+  .tile img { width: 44px; height: 44px; box-sizing: border-box; padding: 5px; border-radius: 12px; background: #DAD4EC; object-fit: contain; }
+  figure { margin: 18px 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-sizing: border-box; }
+  figcaption { margin-top: 6px; font-size: .88rem; color: var(--muted); text-align: center; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 520px; margin: 18px auto; }
+  .shots .shot { margin: 0; }
+  .wide img { height: 320px; object-fit: cover; object-position: 50% 45%; }
+  .who { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start; margin: 18px 0; }
+  .who img { width: 88px; height: 88px; object-fit: contain; border-radius: 16px; background: var(--soft); }
+  .who h3 { margin: 0; }
+  .who p { margin: 4px 0 0; }
+  .who .role { margin: 0; font-size: .88rem; color: var(--muted); }
+  .walk { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 16px; margin: 16px 0; }
+  .walk li { margin: 0; font-size: .9rem; line-height: 1.45; }
+  .walk b { display: block; margin-bottom: 6px; }
+  .walk svg { display: block; height: 150px; max-width: 100%; margin-bottom: 6px; }
+  .walk .e { fill: var(--line); } .walk .p { fill: #F6B79F; } .walk .n { fill: #E4572E; }
+  .walk .b { fill: #fff; stroke: #161A2B; stroke-width: 2; } .walk .m { fill: #161A2B; } .walk .g { fill: none; stroke: #161A2B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .walk .e + .m { fill: var(--ink); } .walk .e + .g { stroke: var(--ink); }
+  h3 time { margin-inline-start: 6px; font-weight: 400; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 420px) { main { padding: 22px 16px; } .walk { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .who { grid-template-columns: 64px 1fr; } .who img { width: 64px; height: 64px; } }
   .cta { display: inline-block; margin: 18px 0 4px; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
   .note { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--soft); }
   footer { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: .88rem; color: var(--muted); }
@@ -49,7 +69,7 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="/"><img src="icons/icon-192.png" alt="" width="32" height="32">Paintline</a><nav><a href="rehber.html" aria-current="page">Nasıl oynanır</a><a href="ipuclari.html">İpuçları ve strateji</a><a href="hakkinda.html">Hakkında ve SSS</a><a href="guide.html" hreflang="en" lang="en">English</a></nav></header>
+<header><a class="brand" href="/"><img src="icons/icon-192.png" alt="" width="32" height="32">Paintline</a><nav><a href="rehber.html" aria-current="page">Nasıl oynanır</a><a href="ipuclari.html">İpuçları</a><a href="ornek-cozumler.html">Örnek çözümler</a><a href="hikaye.html">Hikâye</a><a href="yenilikler.html">Yenilikler</a><a href="hakkinda.html">Hakkında ve SSS</a><a href="guide.html" hreflang="en" lang="en">English</a></nav></header>
 <main>
 <article>
 <h1>Paintline nasıl oynanır</h1>
@@ -60,25 +80,30 @@
 
 <h2>Hamleler, hedef ve yıldızlar</h2>
 <p>Her kaydırma bir hamledir. Her bölümün bir <strong>hedefi</strong> vardır: bütün yolları deneyen bir çözücünün bulduğu en kısa çözümün uzunluğu. Hedef kadar hamlede bitirirsen üç yıldız alırsın. Birkaç fazla hamleyle de bölüm biter ama daha az yıldızla.</p>
+<p>Örnek: Hedefi 10 olan bir tahtada on hamle üç yıldız, on bir ile on üç arası iki yıldız, daha fazlası bir yıldız getirir. O tahtanın hamle sınırı on beştir.</p>
+<div class="shots"><figure class="shot"><img src="rehber-img/tr-oyun.webp" alt="Oynanan bir Paintline tahtası: 17 hamleden 7si kullanılmış, hedef 11" width="480" height="1040" loading="lazy"><figcaption>Oynanan bir tahta. Üstteki şerit kullanılan hamleyi, sınırı ve hedefi gösterir.</figcaption></figure><figure class="shot"><img src="rehber-img/tr-kazanma.webp" alt="Kusursuz çözümden sonraki sonuç kartı" width="480" height="1040" loading="lazy"><figcaption>Kusursuz çözüm: hamle sayısı hedefe eşit.</figcaption></figure></div>
 <p>Bölümlerin bir de hamle sınırı vardır. Tahta boyanmadan hamlelerin biterse yeniden dene. Oyun bazen kalan hamlelerle tahtanın bitemeyeceğini erkenden fark eder ve söyler; böylece boşuna uğraşmazsın.</p>
 <ul>
   <li><strong>Geri al</strong> son hamleni geri çevirir. Her denemede sınırlı hakkın vardır; kaç tane kaldığı düğmede yazar. Bölümü baştan başlatmak hakları yeniler.</li>
-  <li><strong>İpucu</strong> (ampul) sıradaki en iyi hamleyi gösterir. Takıldığında işe yarar, ama ipucu kullanılan deneme en fazla iki yıldız alır.</li>
+  <li><strong>İpucu</strong> (ampul) sıradaki en iyi hamleyi gösterir. Bölüm başına üç hakkın vardır. Takıldığında işe yarar, ama ipucu kullanılan deneme en fazla iki yıldız alır.</li>
   <li><strong>Baştan başla</strong> tahtayı istediğin an ilk hâline döndürür.</li>
 </ul>
+<p>İkinci dünyadan itibaren henüz çözmediğin bir bölümü 24 saatte üç kez yeniden deneyebilirsin. İlk hamleden önce baştan başlatmak hak harcamaz. Bitirdiğin bölümleri ise sınırsız tekrar oynayabilir, eksik yıldızın için istediğin zaman geri dönebilirsin.</p>
 
 <h2>Özel karolar</h2>
 <p>Yeni fikirler dünya dünya gelir. Her biri ilk karşılaştığında kısa, elle denenen bir rehberle tanıtılır ve sevimli bir karakter nasıl çalıştığını anlatır. Hızlı bir özet:</p>
-<div class="tile"><b class="ic" aria-hidden="true">●</b><div><h3>Durdurucular</h3><p>Durdurucu, zeminde yumuşak bir noktadır. Top üstüne gelince duvara kadar kaymak yerine tam orada durur. Durdurucular, açık bir koridorun ortasında hamle bitirmeni sağlar.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">➜</b><div><h3>Oklar</h3><p>Ok karosu topu çevirir. Top hangi yönden gelirse gelsin, oktan okun gösterdiği yöne çıkar ve kaymaya devam eder.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">◎</b><div><h3>Işınlanma kapıları</h3><p>Kapılar eş çiftler hâlinde gelir: daire daireye, elmas elmasa. Birine giren top eşinden çıkar ve aynı yönde yuvarlanmayı sürdürür.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">❄</b><div><h3>Çatlak buz</h3><p>Çatlak buzun üstünden yalnızca bir kez geçilir. Top ayrıldığı an buz kırılır ve orası bir daha giremeyeceğin bir deliğe döner. Buzdaki yarıklar ise topu duvarın altından öbür yana geçirir.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">⇄</b><div><h3>Şalterler ve bariyerler</h3><p>Şaltere değince tahtadaki bütün bariyerler tersine döner: kapalılar açılır, açıklar kapanır. Yükseltilmiş, çizgili blok kapalı bariyerdir.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">⚡</b><div><h3>Yıldırım ve çark</h3><p>Yıldırım karosu topu önündeki duvarların üstünden atlatır. Çark ise topu duvarın içinden arkasındaki karoya taşır.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">◇</b><div><h3>Kristal aynalar</h3><p>Ayna topu doksan derece yansıtır; geldiği yöne göre sola ya da sağa döner.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">♨</b><div><h3>Gayzerler</h3><p>Gayzer topu havaya fırlatır. Top aradaki duvarların üstünden üç karo ileri uçar, iner ve kaymayı sürdürür.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">◷</b><div><h3>Saat kadranları</h3><p>Kadran topu ibresinin gösterdiği yöne çevirir. Top her geçtiğinde ibre saat yönünde bir çeyrek döner; aynı kadran bir dahaki gelişte topu başka yöne yollar.</p></div></div>
-<div class="tile"><b class="ic" aria-hidden="true">≋</b><div><h3>Rüzgâr kapıları</h3><p>Rüzgâr kapısından yalnızca rüzgârla aynı yönde ilerlerken geçebilirsin. Başka yönden gelirsen kapı duvar gibi davranır ve topu önünde durdurur.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-stop.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Durdurucular</h3><p>Durdurucu, zeminde yumuşak bir noktadır. Top üstüne gelince duvara kadar kaymak yerine tam orada durur. Durdurucular, açık bir koridorun ortasında hamle bitirmeni sağlar.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-arrow.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Oklar</h3><p>Ok karosu topu çevirir. Top hangi yönden gelirse gelsin, oktan okun gösterdiği yöne çıkar ve kaymaya devam eder.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-portalA.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Işınlanma kapıları</h3><p>Kapılar eş çiftler hâlinde gelir: daire daireye, elmas elmasa. Birine giren top eşinden çıkar ve aynı yönde yuvarlanmayı sürdürür.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-crack.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Çatlak buz</h3><p>Çatlak buzun üstünden yalnızca bir kez geçilir. Top ayrıldığı an buz kırılır ve orası bir daha giremeyeceğin bir deliğe döner.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-rift.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Buz yarıkları</h3><p>Yarığın üstündeki topun önünde duvar varsa top buzun altına kayar ve duvarın arkasından çıkar. Önü açıksa yarık sıradan bir karodur.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-switch.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Şalterler ve bariyerler</h3><p>Şaltere değince tahtadaki bütün bariyerler tersine döner: kapalılar açılır, açıklar kapanır. Yükseltilmiş, çizgili blok kapalı bariyerdir.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-zap.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Yıldırım</h3><p>Yıldırım topu hemen önündeki karenin üstünden atlatıp bir sonrakine indirir; o kare duvar olsa bile. Üstünden atlanan karo boyanmaz.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-gear.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Çark</h3><p>Çark, önündeki duvar ne kadar kalın olursa olsun topu içinden geçirir ve arkasında yuvarlanmaya bırakır.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-mirror.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Kristal aynalar</h3><p>Ayna topu doksan derece yansıtır; geldiği yöne göre sola ya da sağa döner.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-geyser.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Gayzerler</h3><p>Gayzer topu havaya fırlatır. Top aradaki duvarların üstünden üç karo ileri uçar, iner ve kaymayı sürdürür.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-dial.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Saat kadranları</h3><p>Kadran topu ibresinin gösterdiği yöne çevirir. Top her geçtiğinde ibre saat yönünde bir çeyrek döner; aynı kadran bir dahaki gelişte topu başka yöne yollar.</p></div></div>
+<div class="tile"><img src="rehber-img/karo-gate.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Rüzgâr kapıları</h3><p>Rüzgâr kapısından yalnızca rüzgârla aynı yönde ilerlerken geçebilirsin. Başka yönden gelirsen kapı duvar gibi davranır ve topu önünde durdurur.</p></div></div>
 
 <h2>Oyun modları</h2>
 <ul>
@@ -88,11 +113,18 @@
   <li><strong>Haftalık turnuva:</strong> herkes aynı beş bölümü oynar; en az toplam hamle kazanır.</li>
   <li><strong>Arkadaşına meydan oku:</strong> bir bölümü bağlantıyla gönder, hamle sayılarını karşılaştırın.</li>
   <li><strong>Usta zorluk:</strong> bir dünyayı bitirince açılır. Hamle sınırı en kısa çözümdür; geri alma ve ipucu yoktur.</li>
+  <li><strong>3B bonus bölümler:</strong> beşerli bir grubun bütün bölümlerinde üç yıldız al, haritada ek bir bulmacayla yüzen bir ada belirsin.</li>
+  <li><strong>Sezon etkinlikleri:</strong> sınırlı bir süre için haritada kendi bölümleri olan özel bir bölge açılır.</li>
 </ul>
+
+<h2>Harita, jetonlar ve mağaza</h2>
+<p>Harita, dünyaların içinden geçen tek ve uzun bir yoldur. Boya yol boyunca seni izler, kenarda ise sandıklar bekler: o dünyada yeterince yıldız toplayınca açılırlar. Sandıklar, günlük görevler, günün ödülü ve ilk kez alınan üç yıldızlar jeton kazandırır.</p>
+<p>Jeton iki yerde harcanır. Mağazada oyunun yalnızca görünümünü değiştiren toplar, izler ve avatarlar var. Dünya hazinelerinde ise her dünyanın renk setleri ve tek kullanımlık güçleri bulunur; örneğin bir tanesi bütün aynaları ters çevirir. Güç zor bir denemeyi kurtarabilir ama ipucu gibi o denemeyi iki yıldızla sınırlar. Hikâyeyi bitirmek için gereken her şey ücretsizdir.</p>
+<div class="shots"><figure class="shot"><img src="rehber-img/tr-harita.webp" alt="Mercan Koyunda üç boyutlu harita" width="480" height="1040" loading="lazy"><figcaption>Mercan Koyu, haritada.</figcaption></figure><figure class="shot"><img src="rehber-img/tr-magaza.webp" alt="Toplar, izler ve avatarlarla mağaza" width="480" height="1040" loading="lazy"><figcaption>Mağaza: yalnızca görünüm.</figcaption></figure></div>
 
 <h2>Kontroller ve erişilebilirlik</h2>
 <p>Paintline tek başparmakla oynanacak şekilde tasarlandı. Tahtanın herhangi bir yerinde kaydır ya da ayarlardan ekrandaki yön düğmelerini aç. Bilgisayarda ok tuşları ve WASD da çalışır. Desenli karolar bazı renkleri ayırt etmekte zorlanan oyunculara yardım eder; büyük yazı, azaltılmış hareket, açık ya da koyu tema ve tam ekran okuyucu desteği de seçilebilir.</p>
-<p>Hazır mısın? İlk bölümler her şeyi adım adım öğretir. Sonraki sayfada <a href="ipuclari.html">en kısa yolu bulmak için ipuçları</a> var.</p>
+<p>Hazır mısın? İlk bölümler her şeyi adım adım öğretir. Sonraki sayfada <a href="ipuclari.html">en kısa yolu bulmak için ipuçları</a> var. Örnekle öğrenmeyi seviyorsan <a href="ornek-cozumler.html">adım adım çözülmüş dört tahtaya</a> bak.</p>
 <a class="cta" href="/">Paintline'ı tarayıcıda ücretsiz oyna</a>
 </article>
 </main>
